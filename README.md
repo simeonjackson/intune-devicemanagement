@@ -39,7 +39,7 @@ My goals were as follows:
 
 * Define Compliance Policies: Create a baseline that requires a password and BitLocker device encryption.
 
-* Deploy Security Features: Push a silent BitLocker encryption profile to automatically secure the drive and bring the device into compliance without user intervention.
+* Deploy Security Features: Push a BitLocker encryption policy to the device so the drive can be secured and brought into compliance.
 
 * Zero-Touch App Deployment: Push a required third-party application (Mozilla Firefox) silently to the device so it is ready for the user immediately.
 
@@ -101,7 +101,7 @@ I assigned this profile to all users. To test it, I went back to the VM, forced 
 <img width="1861" height="919" alt="Image" src="https://github.com/user-attachments/assets/e9c720af-ff04-4475-8049-834313305c3b" />
 
 
-<h3>3. Establishing Compliance Policies</h3>
+<h3>3. Establishing Compliance Policies and Deploying BitLocker</h3>
 
 A device might be managed, but I needed Intune to report on whether it was secure.
 
@@ -123,9 +123,15 @@ After forcing another sync on the VM, I checked the Intune portal. The device wa
 
 <img width="1866" height="928" alt="Image" src="https://github.com/user-attachments/assets/440b44be-3a40-44b2-ab65-052b408e6414" />
 
+The compliance policy only reports whether the drive is encrypted. It does not turn BitLocker on.
+
+On the VM, Windows showed a notification that the device needed to be encrypted, with a prompt to click it and start. This confirmed that the encryption requirement was reaching the endpoint.
+
 <img width="1902" height="1011" alt="Image" src="https://github.com/user-attachments/assets/cfd3f5dc-fbfd-4c9e-ba45-0b1c28952091" />
 
+The encryption itself could not be completed. My virtual machine did not have a virtual TPM (vTPM), the virtual version of the security chip BitLocker normally uses to protect its keys. The drive stayed unencrypted, so the device stayed Not Compliant.
 
+This was a limit of the lab hardware, not the policy. Next time I would check for a TPM before deploying BitLocker, and build the test VM with a vTPM and Secure Boot turned on.
 
 <h3>4. Silent Application Sourcing and Assignment</h3>
 
@@ -145,7 +151,7 @@ Instead of manually uploading an MSI installation file, I utilized the Microsoft
 
 
 
-<h3>6. Verifying the Zero-Touch Deployment</h3>
+<h3>5. Verifying the Zero-Touch Deployment</h3>
 
 Because the deployment was configured as "Required," the user does not see an installation wizard or a loading bar.
 
@@ -153,6 +159,8 @@ To expedite the installation for the lab, I forced another manual sync on the Wi
 
 <img width="1863" height="928" alt="Image" src="https://github.com/user-attachments/assets/036e8ed5-84ca-4184-be06-c8abcae24159" />
 <img width="1915" height="1033" alt="Image" src="https://github.com/user-attachments/assets/e43d636a-217b-425f-b5df-5cbc0577a58f" />
+
+Firefox was installed by the Intune Management Extension, the agent Intune uses to deliver apps like this one. The install worked, but if it had failed, I would check the logs in `C:\ProgramData\Microsoft\IntuneManagementExtension\Logs`, starting with `AppWorkload.log` for the install and `IntuneManagementExtension.log` for check-ins and policy activity.
 
 <h2>Takeaways</h2>
 
