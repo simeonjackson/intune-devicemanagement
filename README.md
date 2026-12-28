@@ -33,17 +33,15 @@ The scenario here was deploying a new device for an employee.
 
 My goals were as follows:
 
-* Enroll the device: Connect the hardware to the corporate Entra ID and Intune environments.
+* **Enroll the device:** Connect the hardware to the corporate Entra ID and Intune environments.
 
-* Enforce Configuration Profiles: Lock down the device by blocking user access to the Windows Settings app and enforcing a screen lock timeout.
+* **Enforce Configuration Profiles:** Lock down the device by blocking user access to the Windows Settings app and enforcing a screen lock timeout.
 
-* Define Compliance Policies: Create a baseline that requires a password and BitLocker device encryption.
+* **Define Compliance Policies:** Create a baseline that requires a password and BitLocker device encryption.
 
-* Deploy Security Features: Push a BitLocker encryption policy to the device so the drive can be secured and brought into compliance.
+* **Deploy Security Features:** Push a BitLocker encryption policy to the device so the drive can be secured and brought into compliance.
 
-* Zero-Touch App Deployment: Push a required third-party application (Mozilla Firefox) silently to the device so it is ready for the user immediately.
-
-Below I will go through the configuration and deployment of each requireme
+* **Zero-Touch App Deployment:** Push a required third-party application (Mozilla Firefox) silently to the device so it is ready for the user immediately.
 
 Below I will go through the configuration and deployment of each requirement, verifying it works and explaining the objective behind the configuration.
 
